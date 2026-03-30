@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitturi Anusha | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+
+    :root {
+      --bg-1: #051326;
+      --bg-2: #070b1a;
+      --surface: rgba(11, 22, 42, 0.74);
+      --surface-border: rgba(120, 198, 255, 0.18);
+      --text: #e9f3ff;
+      --muted: #a6bbd6;
+      --accent: #57c6ff;
+      --accent-2: #8ef3d9;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(87, 198, 255, 0.2), transparent 34%),
+        radial-gradient(circle at 82% 5%, rgba(142, 243, 217, 0.14), transparent 28%),
+        radial-gradient(circle at 68% 80%, rgba(88, 116, 255, 0.16), transparent 35%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      z-index: -1;
+      filter: blur(40px);
+      opacity: 0.5;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(87, 198, 255, 0.3);
+      top: -80px;
+      right: -70px;
+      animation: floatOrb 9s ease-in-out infinite;
+    }
+
+    body::after {
+      width: 240px;
+      height: 240px;
+      background: rgba(142, 243, 217, 0.2);
+      bottom: -90px;
+      left: -60px;
+      animation: floatOrb 11s ease-in-out infinite reverse;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 34px 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(14, 28, 56, 0.9), rgba(8, 17, 36, 0.75));
+      border: 1px solid var(--surface-border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      animation: fadeSlideDown 0.9s ease both;
+    }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.3rem, 4vw, 3.3rem);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: var(--accent-2);
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    nav {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-2);
+      border-color: rgba(142, 243, 217, 0.32);
+      background: rgba(10, 22, 42, 0.58);
+      transform: translateY(-1px);
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    section {
+      padding: 52px 22px 0;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 22px;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      font-size: clamp(1.6rem, 2vw, 2rem);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.44);
+      border-color: rgba(142, 243, 217, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: #f3f9ff;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #052235;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skills span:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(87, 198, 255, 0.35);
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 10px 10px 0 0;
+      color: var(--accent-2);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .links a:hover {
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    button {
+      background: linear-gradient(125deg, var(--accent), #66b8ff);
+      color: #07253a;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(88, 185, 255, 0.45);
+    }
+
+    button:hover::before {
+      left: 150%;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 52px;
+      padding: 24px 20px;
+      background: rgba(4, 10, 20, 0.7);
+      border-top: 1px solid var(--surface-border);
+      color: #96adca;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(14px); }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        margin: 14px 14px 0;
+        padding: 28px 18px;
+      }
+
+      section {
+        padding: 40px 14px 0;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      nav a {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Chitturi Anusha</h1>
+  <p>AI/ML Student | Java Full Stack Developer | Cloud Enthusiast</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I am a passionate B.Tech student specializing in Artificial Intelligence and Machine Learning. 
+      I have hands-on experience in building full stack applications and AI-based systems. 
+      I am highly interested in cloud computing and developing real-world impactful solutions.
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card">
+    <h3>Leave Management System</h3>
+    <p>Full stack application using React, Spring Boot, and MySQL with login, leave requests, and admin approval system.</p>
+  </div>
+
+  <div class="card">
+    <h3>AI for Early Detection of Depression</h3>
+    <p>Machine learning model to detect early signs of depression using text and behavioral data analysis.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cloud-Based Self Expiring Data Platform</h3>
+    <p>Multi-cloud system that automatically deletes data after a defined period for enhanced privacy and security.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="card skills">
+    <span>Java (Full Stack)</span>
+    <span>Python</span>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>React</span>
+    <span>Spring Boot</span>
+    <span>MySQL</span>
+    <span>AI/ML</span>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div class="card">
+    <h3>Java Full Stack Development</h3>
+    <p>Completed at GMR Institute of Technology in collaboration with byteXL (June 2025 - July 2025).</p>
+    <button type="button" onclick="openCertificate()">View Certificate</button>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: chitturianusha21@gmail.com</p>
+    <div class="links">
+      <a href="https://github.com/chitturiAnusha21" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/anusha-chitturi-443535293" target="_blank">LinkedIn</a>
+    </div>
+    <button onclick="showMessage()">Say Hi</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Chitturi Anusha | Portfolio</p>
+</footer>
+
+<script>
+  function showMessage() {
+    alert("Thanks for visiting my portfolio, let's connect!");
+  }
+
+  function openCertificate() {
+    const certificatePath = "Bytexl- Java Full Stack Development .pdf";
+    window.open(encodeURI(certificatePath), "_blank");
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.14 });
+
+  document.querySelectorAll("section, .card").forEach((el, index) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${Math.min(index * 0.05, 0.25)}s`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
